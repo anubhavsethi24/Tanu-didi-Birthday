@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Happy Birthday, Sis! 🎉</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Background overlay -->
+    <div class="gradient-bg"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Intro modal / start screen -->
+    <div id="intro-screen" class="modal visible">
+        <div class="modal-content">
+            <h1>Hey, Tanu Didi 💜</h1>
+            <p>Someone special made this little site just for you.</p>
+            <input id="name-input" type="text" placeholder="Enter your name" />
+            <button id="start-btn">Enter the Party</button>
+        </div>
+    </div>
+
+    <!-- Music control -->
+    <audio id="bg-music" loop>
+        <source src="assests/Birthaay.mp3" type="audio/mpeg" />
+    </audio>
+    <button id="music-toggle" class="floating-btn" title="Toggle music">🎵</button>
+
+    <!-- Main container -->
+    <main id="main-content" class="hidden">
+        <!-- Hero section -->
+        <section id="hero" class="section hero">
+            <div class="hero-text">
+                <h1>Happy Birthday, <span id="sister-name">Sister</span>! 🎂</h1>
+                <p>You make the world brighter just by being in it.</p>
+                <button id="hero-surprise-btn" class="primary-btn">
+                    Open First Surprise 🎁
+                </button>
+            </div>
+            <div class="hero-illustration">
+                <div class="balloon balloon-1"></div>
+                <div class="balloon balloon-2"></div>
+                <div class="balloon balloon-3"></div>
+                <div class="cake">
+                    <div class="layer layer-top"></div>
+                    <div class="layer layer-middle"></div>
+                    <div class="layer layer-bottom"></div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline / memories section -->
+        <section id="memories" class="section">
+            <h2>Our Favorite Moments Together 📸</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3>Childhood Chaos</h3>
+                    <p>Remember our hide-and-seek at which I used to hide inside the closet?</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3>Secret Adventures</h3>
+                    <p>Those late-night talks, games and food we shared together.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3>Your Big Wins</h3>
+                    <p>I’ve always been your biggest fan, even when I pretend not to be.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wishes carousel -->
+        <section id="wishes" class="section">
+            <h2>Little Messages Just for You 💌</h2>
+            <div class="wishes-carousel">
+                <button class="carousel-btn" id="prev-wish">⟵</button>
+                <div class="wish-card">
+                    <p id="wish-text"></p>
+                </div>
+                <button class="carousel-btn" id="next-wish">⟶</button>
+            </div>
+        </section>
+
+        <!-- Gift boxes / reveal cards -->
+        <section id="gifts" class="section">
+            <h2>Pick a Gift Box 🎁</h2>
+            <p>Click the boxes below to reveal cute little surprises.</p>
+            <div class="gift-grid">
+                <div class="gift-box" data-message="One movie night of your choice, snacks included!">
+                    <div class="gift-lid"></div>
+                    <div class="gift-base">1</div>
+                </div>
+                <div class="gift-box" data-message="I’ll do your chores for a day. No complaints. Promise.">
+                    <div class="gift-lid"></div>
+                    <div class="gift-base">2</div>
+                </div>
+                <div class="gift-box" data-message="A day out wherever you want — my treat.">
+                    <div class="gift-lid"></div>
+                    <div class="gift-base">3</div>
+                </div>
+                <div class="gift-box" data-message="One heartfelt playlist made just for you.">
+                    <div class="gift-lid"></div>
+                    <div class="gift-base">4</div>
+                </div>
+            </div>
+            <p id="gift-message" class="gift-message"></p>
+        </section>
+
+        <!-- Quiz section -->
+        <section id="quiz" class="section">
+            <h2>How Well Do I Know You? 🤔</h2>
+            <p>Tap an answer and see what I picked!</p>
+            <div class="quiz-card">
+                <h3>Your ideal birthday plan is...</h3>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="true">Chill at home with good food & movies</button>
+                    <button class="quiz-option">Big party with everyone</button>
+                    <button class="quiz-option">Adventure day out</button>
+                </div>
+                <p id="quiz-result" class="quiz-result"></p>
+            </div>
+        </section>
+
+        <!-- Compliment generator -->
+        <section id="compliments" class="section">
+            <h2>Random Compliment Machine 🌈</h2>
+            <p>Click the button whenever you forget how awesome you are.</p>
+            <button id="compliment-btn" class="primary-btn">Get a Compliment ✨</button>
+            <p id="compliment-text" class="compliment-text"></p>
+        </section>
+
+        <!-- Countdown / age fun -->
+        <section id="countdown" class="section">
+            <h2>Countdown To Your Next Birthday ⏰</h2>
+            <p>Because I’m already excited for the next one.</p>
+            <div id="countdown-display" class="countdown-display"></div>
+        </section>
+
+        <!-- Final message -->
+        <section id="final-message" class="section final">
+            <h2>From Me To You 💖</h2>
+            <p>
+                No matter how old we get, you’ll always be my favorite person to annoy and protect at the same time.
+            </p>
+            <p>
+                I’m so proud of you, and I hope this little site makes you smile today.
+            </p>
+            <button id="final-confetti-btn" class="primary-btn">
+                One Last Confetti Blast 🎊
+            </button>
+        </section>
+    </main>
+
+    <!-- Toast / popup -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
